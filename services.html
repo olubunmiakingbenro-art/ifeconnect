@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Services · IFE CONNECT</title><meta name="theme-color" content="#1B1670"><link rel="stylesheet" href="css/app.css"></head><body><div class="wrap" id="app"><p class="ld">Loading...</p></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/core.js"></script><script>IC.ready(async()=>{const {sb,$,qs,esc,ic,naira,fmtDT,ago,code,guard,show,hdr,hdrMod,run,ok,field,authPage,callPay,logo,MODS}=IC;
+await guard(true);
+show(`${hdr('Services','home.html')}<main class="body">${MODS.map(m=>`<a class="row" href="${m[5]}" style="--c:${m[3]}"><span class="ib">${ic(m[2],24)}</span><div><b>IFE ${m[1].toUpperCase()}</b><small>${m[4]}</small></div>${ic('chev',18)}</a>`).join('')}</main>`,'services');
+});</script></body></html>

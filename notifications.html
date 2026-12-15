@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Activity · IFE CONNECT</title><meta name="theme-color" content="#1B1670"><link rel="stylesheet" href="css/app.css"></head><body><div class="wrap" id="app"><p class="ld">Loading...</p></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/core.js"></script><script>IC.ready(async()=>{const {sb,$,qs,esc,ic,naira,fmtDT,ago,code,guard,show,hdr,hdrMod,run,ok,field,authPage,callPay,logo,MODS}=IC;
+const s=await guard(true);
+let tab='All';
+const [an,pr,rp]=await Promise.all([sb.from('announcements').select('*').order('created_at',{ascending:false}).limit(30),sb.from('payments').select('*').order('created_at',{ascending:false}).limit(30),sb.from('reports').select('*').order('created_at',{ascending:false}).limit(30)]);
+const items=[...(an.data||[]).map(a=>({t:'Announcements',d:a.created_at,ic:'mega',c:'#5B3CF0',h:'Campus Announcement',b:a.title+(a.body?' - '+a.body:'')})),
+...(pr.data||[]).map(p=>({t:'Activity',d:p.created_at,ic:p.kind==='move'?'bus':p.kind==='stay'?'bed':p.kind==='learn'?'book':'bag',c:(MODS.find(m=>m[0]===p.kind)||MODS[0])[3],h:'IFE '+String(p.kind).toUpperCase(),b:(p.status==='successful'?'Payment successful: ':p.status==='failed'?'Payment failed: ':'Payment pending: ')+p.title+' ('+naira(p.amount)+')'})),
+...(rp.data||[]).map(r=>({t:'Activity',d:r.created_at,ic:r.kind==='care'?'wrench':'shield',c:r.kind==='care'?'#F5B301':'#E5484D',h:'IFE '+r.kind.toUpperCase(),b:'Report '+(r.ref||'')+' - '+r.status}))].sort((a,b)=>new Date(b.d)-new Date(a.d));
+const draw=()=>{const l=items.filter(i=>tab==='All'||i.t===tab);
+$('tb').innerHTML=['All','Announcements','Activity'].map(t=>`<button class="${t===tab?'on':''}" data-t="${t}">${t}</button>`).join('');
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();});
+$('ls').innerHTML=l.length?l.map(i=>`<div class="nt" style="--c:${i.c}"><span class="ib" style="--c:${i.c}">${ic(i.ic,22)}</span><div><b>${i.h}</b><br>${esc(i.b)}<br><small>${ago(i.d)}</small></div></div>`).join(''):'<div class="card empty">Nothing here yet.</div>';};
+show(`${hdr('Notifications','home.html','<a class="bk" href="transactions.html">'+ic('receipt',20)+'</a>')}<main class="body"><div class="tabs" id="tb"></div><div id="ls"></div></main>`,'notifications');draw();
+});</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Transactions · IFE CONNECT</title><meta name="theme-color" content="#1B1670"><link rel="stylesheet" href="css/app.css"></head><body><div class="wrap" id="app"><p class="ld">Loading...</p></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/core.js"></script><script>IC.ready(async()=>{const {sb,$,qs,esc,ic,naira,fmtDT,ago,code,guard,show,hdr,hdrMod,run,ok,field,authPage,callPay,logo,MODS}=IC;
+await guard(true);
+const {data}=await sb.from('payments').select('*').order('created_at',{ascending:false});
+const all=data||[];let f='All';const ico={move:'bus',market:'cart',stay:'bed',learn:'book',care:'wrench',qgen:'book',wallet:'receipt'};
+const draw=()=>{const l=all.filter(p=>f==='All'||p.kind===(f==='Questions'?'qgen':f.toLowerCase()));
+$('tb').innerHTML=['All','Move','Market','Stay','Learn','Care','Questions','Wallet'].map(t=>`<button class="${t===f?'on':''}" data-t="${t}">${t}</button>`).join('');
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{f=b.dataset.t;draw();});
+$('ls').innerHTML=l.length?l.map(p=>`<a class="row" href="payment-${p.status==='successful'?'success':p.status}.html?reference=${encodeURIComponent(p.reference)}" style="--c:${(MODS.find(m=>m[0]===p.kind)||MODS[0])[3]}"><span class="ib">${ic(ico[p.kind]||'receipt',22)}</span><div><b>${esc(p.title)}</b><small>${fmtDT(p.created_at)}</small></div><div style="flex:none;text-align:right"><b>${naira(p.amount)}</b><br><span class="tg ${p.status}">${p.status==='successful'?'Success':p.status[0].toUpperCase()+p.status.slice(1)}</span></div></a>`).join(''):'<div class="card empty">No transactions yet.</div>';};
+show(`${hdr('Transaction History','home.html')}<main class="body"><div class="tabs" id="tb"></div><div id="ls"></div></main>`,'notifications');draw();
+});</script></body></html>

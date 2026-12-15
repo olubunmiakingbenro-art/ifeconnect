@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Welcome · IFE CONNECT</title><meta name="theme-color" content="#1B1670"><link rel="stylesheet" href="css/app.css"></head><body><div class="wrap" id="app"><p class="ld">Loading...</p></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/core.js"></script><script>IC.ready(async()=>{const {sb,$,qs,esc,ic,naira,fmtDT,ago,code,guard,show,hdr,hdrMod,run,ok,field,authPage,callPay,logo,MODS}=IC;
+const {data}=await sb.auth.getSession();
+show(`<section class="splash">${logo('big')}<h1>IFE<b>CONNECT</b></h1><p>One Campus. Multiple Solutions.</p><small>Obafemi Awolowo University<br>OAU · ILE-IFE</small></section>`);
+setTimeout(()=>location.replace(data.session?'home.html':(localStorage.getItem('ic_seen')?'login.html':'onboarding-1.html')),1800);
+});</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Payment · IFE CONNECT</title><meta name="theme-color" content="#1B1670"><link rel="stylesheet" href="css/app.css"></head><body><div class="wrap" id="app"><p class="ld">Loading...</p></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/core.js"></script><script>IC.ready(async()=>{const {sb,$,qs,esc,ic,naira,fmtDT,ago,code,guard,show,hdr,hdrMod,run,ok,field,authPage,callPay,logo,MODS}=IC;
+await guard(true);
+const ref=qs('reference')||qs('transactionReference');if(!ref){location.replace('transactions.html');await new Promise(()=>{});}
+show(`<div class="stub" style="padding-top:120px"><div class="big-ic wt-bg">${ic('clock',44)}</div><h3 id="st">Confirming your payment...</h3><p class="mut">Please do not close this page.</p></div>`);
+async function check(n){try{const d=await callPay({action:'verify',reference:ref});
+if(d.status==='successful')return location.replace('payment-success.html?reference='+encodeURIComponent(ref));
+if(d.status==='failed')return location.replace('payment-failed.html?reference='+encodeURIComponent(ref));
+if(n<5){setTimeout(()=>check(n+1),3000);return;}location.replace('payment-pending.html?reference='+encodeURIComponent(ref));}
+catch(e){$('st').textContent=e.message;}}
+check(0);
+});</script></body></html>

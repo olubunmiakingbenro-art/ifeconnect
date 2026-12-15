@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Search · IFE CONNECT</title><meta name="theme-color" content="#1B1670"><link rel="stylesheet" href="css/app.css"></head><body><div class="wrap" id="app"><p class="ld">Loading...</p></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/core.js"></script><script>IC.ready(async()=>{const {sb,$,qs,esc,ic,naira,fmtDT,ago,code,guard,show,hdr,hdrMod,run,ok,field,authPage,callPay,logo,MODS}=IC;
+await guard(true);
+let tab='All',q='',res=[];
+const mk=k=>MODS.find(m=>m[0]===k)||MODS[0];
+const href=i=>i.kind==='move'?'move-route.html?id='+i.id:i.kind==='stay'?'stay-detail.html?id='+i.id:i.kind==='learn'?'course.html?id='+i.id:'product.html?id='+i.id;
+const draw=()=>{const l=res.filter(i=>tab==='All'||(tab==='Resources'?i.kind==='learn':tab==='Services'?i.kind!=='learn':false));
+$('tb').innerHTML=['All','Resources','Services','Others'].map(t=>`<button class="${t===tab?'on':''}" data-t="${t}">${t}</button>`).join('');
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();});
+$('rs').innerHTML=!q?'<div class="card empty">Type to search routes, hostels, products and study resources.</div>':l.length?l.map(i=>`<a class="row" href="${href(i)}" style="--c:${mk(i.kind)[3]}"><span class="ib">${ic(mk(i.kind)[2],22)}</span><div><b>${esc(i.title)}</b><small>${esc(i.subtitle||'')} · ${naira(i.price)}</small></div>${ic('chev',18)}</a>`).join(''):'<div class="card empty">No results found. Try another search.</div>';};
+show(`<header class="top"><a class="bk" href="home.html">${ic('back')}</a><label class="srch" style="margin:0;flex:1">${ic('search',18)}<input id="q" placeholder="Search anything..." autofocus></label></header><main class="body"><div class="tabs" id="tb"></div><div id="rs"></div></main>`,'home');
+let t;$('q').oninput=e=>{clearTimeout(t);q=e.target.value.trim();t=setTimeout(async()=>{if(!q){res=[];draw();return;}const k=q.replace(/[%,]/g,' ');const [a,b]=await Promise.all([sb.from('items').select('*').eq('active',true).in('kind',['move','stay','learn']).ilike('title','%'+k+'%').limit(20),sb.from('listings').select('*').eq('active',true).ilike('title','%'+k+'%').limit(20)]);res=[...(a.data||[]),...(b.data||[]).map(x=>({...x,kind:'market',subtitle:'Student seller'}))];draw();},250);};draw();
+});</script></body></html>
